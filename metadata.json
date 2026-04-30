@@ -1,0 +1,6 @@
+{
+  "name": "DOI Finder Pro",
+  "description": "A premium research platform for discovering and analyzing DOI metadata using DataCite and Crossref APIs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -13,7 +13,7 @@ const __dirname = path.dirname(__filename);
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = 3001;
 
   app.use(cors());
   app.use(express.json());
@@ -22,7 +22,7 @@ async function startServer() {
   app.post("/api/chat", async (req, res) => {
     try {
       const { message } = req.body;
-      
+
       if (!message || !message.trim()) {
         return res.status(400).json({ error: "Message is required" });
       }
@@ -63,14 +63,14 @@ async function startServer() {
       res.json({ reply });
     } catch (error: any) {
       console.error("AI Chat Error:", error.response?.data || error.message);
-      
+
       if (error.response?.status === 401) {
         return res.status(401).json({ error: "Invalid NVIDIA API key" });
       }
       if (error.response?.status === 429) {
         return res.status(429).json({ error: "Rate limit exceeded. Please try again later." });
       }
-      
+
       res.status(500).json({ error: error.message || "Failed to get AI response" });
     }
   });
@@ -81,7 +81,7 @@ async function startServer() {
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: { port: 24679 } },
       appType: "spa",
     });
     app.use(vite.middlewares);
